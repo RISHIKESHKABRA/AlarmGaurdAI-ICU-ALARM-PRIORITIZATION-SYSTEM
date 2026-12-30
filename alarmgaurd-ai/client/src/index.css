@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/red-hat-display';
+@import '@fontsource-variable/red-hat-text';
+
+/* Brand tokens. Change a colour here and it changes everywhere. */
+@theme {
+  --font-sans: 'Red Hat Text Variable', system-ui, sans-serif;
+  --font-display: 'Red Hat Display Variable', system-ui, sans-serif;
+  --color-navy-950: #071a36;
+  --color-navy-900: #0b2347;
+  --color-navy-800: #123262;
+  --color-navy-700: #1c4684;
+  --color-navy-500: #4a6b9a;
+  --color-sky-600: #0f73b3;
+  --color-sky-500: #1b8fd6;
+  --color-sky-300: #86c8f0;
+  --color-sky-200: #bfe1f7;
+  --color-sky-100: #e2f1fb;
+  --color-sky-50: #f3f9fe;
+  --color-ink: #13233c;
+  --color-muted: #51637d;
+  --color-line: #d8e4f0;
+  --color-ok: #15803d;
+  --color-ok-soft: #e4f5ea;
+  --color-critical: #d3261c;
+  --color-critical-soft: #fdeceb;
+  --color-high: #e8710a;
+  --color-high-soft: #fff0e2;
+  --color-moderate: #eab308;
+  --color-moderate-soft: #fef8dc;
+  --animate-alert: alert 1.8s ease-out infinite;
+  @keyframes alert {
+    0% { box-shadow: 0 0 0 0 rgb(211 38 28 / 0.45); }
+    100% { box-shadow: 0 0 0 16px rgb(211 38 28 / 0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-sky-50 font-sans text-ink antialiased; }
+  h1, h2, h3, h4 { @apply font-display text-navy-900; text-wrap: balance; }
+  button, summary, [role='option'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--color-sky-500); outline-offset: 2px; }
+  dialog { margin: auto; max-width: none; max-height: none; }
+  dialog::backdrop { background: rgb(7 26 54 / 0.55); }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-[#a9bdd3] bg-white px-3 py-2.5 text-base text-ink placeholder:text-[#7a8ba3] focus:border-sky-500 focus:outline-2 focus:outline-offset-0 focus:outline-sky-500/40 disabled:bg-sky-50 disabled:text-muted sm:text-[15px];
+  }
+  .card { @apply rounded-2xl border border-line bg-white; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
